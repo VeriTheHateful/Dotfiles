@@ -1,0 +1,62 @@
+{
+    "height": 30, // Waybar height (to be removed for auto height)
+    "spacing": 8, // Gaps between modules (4px)
+    "modules-left": [
+        "ext/workspaces"
+    ],
+    "modules-center": [
+        "dwl/window"
+    ],
+    "modules-right": [
+        "wireplumber",
+        "custom/sep",
+        "cpu",
+        "custom/sep",
+        "memory",
+        "custom/sep",
+        "clock"
+    ],
+  "dwl/window": {
+	  "format": "{title}",
+	  "icon": true,
+	  "icon-size": 20
+  },
+	"ext/workspaces": {
+		"format": "{icon}",
+		"format-icons": {
+			"1": "󱢢",
+			"2": "󱢦",
+      "3": "󱢪",
+      "4": "󱢮",
+      "5": "󱢧",
+      "6": "󱢫",
+      "7": "󱢯",
+      "8": "󰘸",
+      "9": "󱢡"
+		},
+    "ignore-hidden": false,
+		"on-click": "activate",
+		"on-click-right": "toggle",
+		"overview-label": ""
+	},
+    "clock": {
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "format-alt": "{:%Y-%m-%d}"
+    },
+    "cpu": {
+        "format": "{usage}% ",
+        "tooltip": false
+    },
+    "memory": {
+        "format": "{percentage}% "
+    },
+    "wireplumber": {
+	    "format": "{volume}% ",
+	    "format-muted": "",
+  	  "on-click": "helvum"
+    },
+    "custom/sep": {
+      "format": "|",
+      "interval": 0
+    }
+}

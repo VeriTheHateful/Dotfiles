@@ -1,0 +1,58 @@
+@define-color bg    #120A16; 
+@define-color fg    #383a3e; 
+@define-color gray  #606368;
+@define-color dpurp #2A1730; 
+@define-color lpurp #55305E; 
+@define-color purp  #3B2042; 
+@define-color blk   #000000;
+
+
+* {
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-size: 18px;
+  font-weight:bold;
+}
+window#waybar {
+    background-color: @bg;
+    color: @fg;
+}
+#workspaces button {
+    padding: 0 6px;
+    color: @dpurp;
+    background: transparent;
+    border-bottom: 3px solid @purp;
+}
+#workspaces button.active {
+    color: @lpurp;
+    border-bottom: 3px solid @purp;
+}
+#workspaces button.hidden {
+    color: @gray;
+}
+#workspaces button.hidden.active {
+    color: @gray;
+    border-bottom: 3px solid @lpurp;
+}
+
+#workspaces button.urgent {
+    background-color: @lpurp;
+}
+#custom-sep {
+    color: @blk;
+}
+#clock {
+    color: @dpurp;
+    border-bottom: 4px solid @lpurp;
+}
+#wireplumber {
+  color: @dpurp;
+  border-bottom: 4px solid @lpurp
+}
+#memory {
+  color: @dpurp;
+  border-bottom: 4px solid @lpurp
+}
+#cpu {
+  color: @dpurp;
+  border-bottom: 4px solid @lpurp;
+}
