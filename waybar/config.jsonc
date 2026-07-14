@@ -1,44 +1,55 @@
 {
-    "height": 30, // Waybar height (to be removed for auto height)
-    "spacing": 8, // Gaps between modules (4px)
+    "height": 35,
+    "spacing": 4, 
     "modules-left": [
-        "ext/workspaces"
+        "mango/workspaces",
+        "mango/window"
     ],
     "modules-center": [
-        "dwl/window"
+        "cava"
     ],
     "modules-right": [
-        "wireplumber",
-        "custom/sep",
-        "cpu",
-        "custom/sep",
-        "memory",
-        "custom/sep",
-        "clock"
+        "group/widgets",
+        //"wireplumber",
+        //"disk",
+        //"cpu",
+        //"memory",
+        //"clock",
+        "custom/power"
     ],
-  "dwl/window": {
+  "mango/window": {
 	  "format": "{title}",
-	  "icon": true,
-	  "icon-size": 20
+    "icon": true,
+    "icon-size": 22
   },
-	"ext/workspaces": {
-		"format": "{icon}",
-		"format-icons": {
-			"1": "󱢢",
-			"2": "󱢦",
-      "3": "󱢪",
-      "4": "󱢮",
-      "5": "󱢧",
-      "6": "󱢫",
-      "7": "󱢯",
-      "8": "󰘸",
-      "9": "󱢡"
-		},
+	  "mango/workspaces": {
+		  "format": "{icon}",
+		  "format-icons": {
+		  	"1": "󱢢",
+			  "2": "󱢦",
+        "3": "󱢪",
+        "4": "󱢮",
+        "5": "󱢧",
+        "6": "󱢫",
+        "7": "󱢯",
+        "8": "󰘸",
+        "9": "󱢡"
+		  },
     "ignore-hidden": false,
 		"on-click": "activate",
 		"on-click-right": "toggle",
 		"overview-label": ""
-	},
+	  },
+    "group/widgets": {
+    "orientation": "horizontal",
+    "modules": [
+      "wireplumber",
+      "disk",
+      "cpu",
+      "memory",
+      "clock"
+    ]
+    },
     "clock": {
         "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
         "format-alt": "{:%Y-%m-%d}"
@@ -53,10 +64,38 @@
     "wireplumber": {
 	    "format": "{volume}% ",
 	    "format-muted": "",
-  	  "on-click": "helvum"
+  	  "on-click": "wiremix"
     },
-    "custom/sep": {
-      "format": "|",
-      "interval": 0
+    "custom/power": {
+      "format": "{icon}",
+      "format-icons": "⏻",
+      "on-click": "wlogout"
+    },
+    "disk": {
+	    "interval": 30,
+      "format": "{percentage_free}% "
+    },
+    "cava": {
+      "framerate": 60,
+      "autosens": 0,
+      "sensitivity": 10,
+      "bars": 9,
+      "lower_cutoff_freq": 50,
+      "higher_cutoff_freq": 12000,
+      "method": "pipewire",
+      "hide_on_silence": false,
+      "sleep_timer": 5,
+      "source": "auto",
+      "stereo": false,
+      "reverse": false,
+      "bar_delimiter": 0,
+      "monstercat": false,
+      "waves": false,
+      "noise_reduction": 0.77,
+      "input_delay": 0,
+      "format-icons" : ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█" ],
+      "actions": {
+        "on-click-right": "mode"
+      }
     }
 }
